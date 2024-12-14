@@ -64,3 +64,18 @@ Ici, sa valeur est fixée à : "home.html". Or la valeur habituelle est "index.h
 ## Explication du bug
 
 C'est une erreur de référencement. On a donc soit le choix de garder l'option DirectoryIndex et sa valeur ("home.html") mais donc il faut aller changer le nom du fichier html dans le repertoire "www" (photo ci-dessus). Ou alors, retirer l'option DirectoryIndex et le problème sera directement réglé.
+
+## Réparation du problème
+
+Je vais donc retirer laisser l'option avec la valeur par défaut "index.html".
+
+![image](https://github.com/user-attachments/assets/2dc6560c-4c26-4767-8b1b-711938ae0630)
+
+Il faut maintenant relancer **Apache** (apache2ctl restart).
+
+## Preuve de fonctionnement
+
+Voilà maintenant cela fonctionne ! 
+
+![image](https://github.com/user-attachments/assets/6b4a649f-0c81-4906-8423-eab5b5df5d8f)
+
