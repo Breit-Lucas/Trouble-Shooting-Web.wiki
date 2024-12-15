@@ -1,55 +1,67 @@
-# Résolution du Problème de Configuration d'Apache pour blog.woodytoys.lab
+# Situation 1 : Problème d'affichage du site blog.woodytoys.lab
 
-## 1. Constatation du Problème
+## Constatation du problème
 
-### Liens
-Nous avons deux liens à tester :  
-- **[www.woodytoys.lab](http://www.woodytoys.lab)**
-- **[blog.woodytoys.lab](http://blog.woodytoys.lab)**
+### Analyse des liens
 
-#### Vérification de la page **www.woodytoys.lab**
-La page **www.woodytoys.lab** fonctionne parfaitement.
+- **Lien vers www.woodytoys.lab** : Le lien fonctionne correctement.
+- **Lien vers blog.woodytoys.lab** : Bien que la page soit accessible via la commande `links`, le contenu n'est pas correctement affiché. Le mot "blog" devrait être visible à la place de "WWW", suggérant un problème de configuration serveur ou de contenu.
 
-![Capture d'écran 2024-12-15 153743](https://github.com/user-attachments/assets/82b92e6f-f767-4007-b07e-5b49d7973583)  
-![Capture d'écran 2024-12-15 153753](https://github.com/user-attachments/assets/3ff38c65-80e5-456e-b0e9-e4231d182218)
+### Observation via Wireshark
 
-#### Vérification de la page **blog.woodytoys.lab**
-La page **blog.woodytoys.lab** est accessible, mais elle ne s'affiche pas correctement. Au lieu de voir le mot "blog", on voit "WWW", ce qui indique un problème de configuration.
+Une capture Wireshark a été réalisée pour analyser la requête HTTP envoyée vers le domaine `blog.woodytoys.lab` depuis un poste de travail.
 
-![Capture d'écran 2024-12-15 153812](https://github.com/user-attachments/assets/ee02d585-7c6f-4ddd-9e03-a98c4738f987)  
-![Capture d'écran 2024-12-15 153820](https://github.com/user-attachments/assets/7507d2e6-f944-48f6-aae4-9d40035dee78)
+![Capture Wireshark](https://github.com/user-attachments/assets/f712a651-799f-4c84-956b-999ee4f5637d)
 
-## 2. Récupération des Symptômes
+- La requête retourne un code HTTP 200 OK, confirmant que la connexion avec le serveur se fait sans problème.
 
-### Capture Wireshark
-Une capture Wireshark montre que la requête HTTP pour **blog.woodytoys.lab** est correctement envoyée et reçoit un code **200 OK**, ce qui signifie que la requête est traitée sans erreur.
+### Vérification du serveur avec `netstat`
 
-![Capture d'écran 2024-12-15 154541](https://github.com/user-attachments/assets/f712a651-799f-4c84-956b-999ee4f5637d)
+Une commande `netstat -nltp` a été exécutée sur le serveur web.
 
-### Commande `netstat` sur le serveur web
-Sur le serveur web, la commande `netstat -nltp` montre que le serveur Apache est à l'écoute sur les ports **80** (HTTP) et **8000**.
+![Capture Netstat](https://github.com/user-attachments/assets/bd6969f5-0327-4f1c-8ace-035ca921589d)
 
-![Capture d'écran 2024-12-15 154738](https://github.com/user-attachments/assets/bd6969f5-0327-4f1c-8ace-035ca921589d)
+- Le serveur Apache écoute sur les ports 80 (HTTP standard) et 8000.
+- `www.woodytoys.lab` fonctionne sur le port 80, mais `blog.woodytoys.lab` semble être servi via le port 8000.
 
-Cela suggère que **blog.woodytoys.lab** pourrait être configuré pour écouter sur le mauvais port (8000 au lieu de 80).
+### Analyse de la configuration d'Apache avec `apache2ctl -S`
 
-### Commande `apache2ctl -S`
-Pour confirmer cette hypothèse, nous avons utilisé la commande `apache2ctl -S`, qui montre que **www.woodytoys.lab** écoute bien sur le port **80**, mais **blog.woodytoys.lab** est configuré sur le port **8000**.
+La commande `apache2ctl -S` a été utilisée pour examiner la configuration des Virtual Hosts d'Apache.
 
-![Capture d'écran 2024-12-15 154912](https://github.com/user-attachments/assets/9c9258cb-3ad2-4321-8449-a2e98a288e5b)
+![Capture Configuration Apache](https://github.com/user-attachments/assets/9c9258cb-3ad2-4321-8449-a2e98a288e5b)
 
-### Test sur le port 8000
-En testant l'accès à **blog.woodytoys.lab** sur le port 8000, la page fonctionne bien, ce qui confirme que le contenu est servi via ce port.
+- On observe que `www.woodytoys.lab` est configuré sur le port 80, mais que `blog.woodytoys.lab` écoute sur le port 8000, ce qui n'est pas correct pour un accès standard.
 
-![Capture d'écran 2024-12-15 155038](https://github.com/user-attachments/assets/2f0db615-7c7c-4acb-93ee-2cccdfa5234b)  
-![Capture d'écran 2024-12-15 155050](https://github.com/user-attachments/assets/3becbf82-f3f9-41ee-9a3e-4b81902a6e34)
+### Test de connexion sur le port 8000
 
-## 3. Analyse et Diagnostic
+Une tentative de connexion via le port 8000 a été effectuée pour vérifier si le site est servi correctement sur ce port.
 
-Le problème vient de la configuration du Virtual Host pour **blog.woodytoys.lab**. Actuellement, le port 8000 est spécifié dans le fichier de configuration, alors que le port standard **80** devrait être utilisé pour ce domaine.
+![Capture Connexion Port 8000](https://github.com/user-attachments/assets/2f0db615-7c7c-4acb-93ee-2cccdfa5234b)
+
+- La connexion sur le port 8000 a fonctionné, confirmant que le site est accessible mais uniquement via ce port.
 
 ### Vérification du fichier de configuration du Virtual Host
-Le fichier de configuration du Virtual Host pour **blog.woodytoys.lab** indique que le port **8000** est configuré, ce qui explique pourquoi la page ne s'affiche pas correctement lorsque le port **80** est utilisé.
 
-```bash
-cat /etc/apache2/sites-available/blog-woodytoys-lab.conf
+Le fichier de configuration du Virtual Host pour `blog.woodytoys.lab` a été examiné avec la commande `cat /etc/apache2/sites-available/blog-woodytoys-lab.conf`.
+
+![Capture Fichier Conf Virtual Host](https://github.com/user-attachments/assets/c45ce91e-b394-4f4d-aa22-2b20da932842)
+
+- Il a été constaté que le Virtual Host de `blog.woodytoys.lab` est configuré pour écouter sur le port 8000 au lieu du port 80.
+
+## Description du problème
+
+L'erreur se trouve dans la configuration du Virtual Host `blog.woodytoys.lab`, où le port est incorrectement configuré sur 8000 au lieu de 80. Cela empêche l'affichage correct de la page via le port HTTP standard.
+
+## Proposition de solution
+
+1. Modifier la configuration du fichier `blog-woodytoys-lab.conf` :
+   - Remplacer `8000` par `80` pour que le site `blog.woodytoys.lab` soit servi sur le port HTTP standard.
+   
+2. Relancer Apache pour appliquer les modifications :
+   - Exécuter `apache2ctl restart`.
+
+### Vérification après modification
+
+Une fois la modification effectuée et Apache redémarré, le site `blog.woodytoys.lab` s'affiche correctement.
+
+![Capture Résultat Modifications](https://github.com/user-attachments/assets/44b97e74-6d4c-4c7a-b640-f18111af557f)
