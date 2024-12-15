@@ -66,19 +66,19 @@ J'affiche la configuration du fichier de configuration du Virtual Host `blog` av
 
 ![Capture d'écran 2024-12-15 155215](https://github.com/user-attachments/assets/c45ce91e-b394-4f4d-aa22-2b20da932842)
 
-On peut voir dans le fichier que c'est le port 8000 qui est attribué au Virtual Host `blog` au lieu du 80.
+Le fichier montre que le port 8000 est attribué au Virtual Host blog au lieu du port 80.
 
 ## Description du problème
 
-L'erreur se trouve dans le fichier de configuration du Virtual Host `blog.woodytoys.lab` où le port donné est le 8000 au lieu du 80.
+L'erreur réside dans le fichier de configuration du Virtual Host blog.woodytoys.lab, où le port spécifié est le 8000 au lieu du 80
 
 ## Proposition de solution
 
-Il suffit de modifier la configuration du fichier de configuration avec la commande `nano /etc/apache2/sites-available/blog-woodytoys-lab.conf` et de remplacer 8000 par 80 pour que le contenu attendu sur `blog` soit servi sur le port 80.
+Il suffit de modifier le fichier de configuration en utilisant la commande nano /etc/apache2/sites-available/blog-woodytoys-lab.conf et de remplacer le port 8000 par le port 80 pour que le contenu attendu sur blog soit servi sur le bon port.
 
-Il ne faut pas oublier de relancer Apache après avoir modifié la configuration avec `apache2ctl restart`.
+N'oubliez pas de redémarrer Apache après avoir effectué la modification, en exécutant la commande apache2ctl restart.
 
-Je vérifie maintenant si la page `blog.woodytoys.lab` s'affiche correctement.
+Je vais maintenant vérifier si la page blog.woodytoys.lab s'affiche correctement.
 
 ![Capture d'écran 2024-12-15 155322](https://github.com/user-attachments/assets/44b97e74-6d4c-4c7a-b640-f18111af557f)
 ![Capture d'écran 2024-12-15 155050](https://github.com/user-attachments/assets/f2d394eb-a28c-456d-be4b-e5aa26540012)
