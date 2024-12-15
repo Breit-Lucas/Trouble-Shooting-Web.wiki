@@ -18,3 +18,9 @@ nous pouvons voir que vers www.woodytoys.lab cela fonctionne tres bien
 La page blog.woodytoys.lab est accessible via la commande "links" sans problème, mais elle ne s'affiche pas correctement. En effet, le mot "blog" devrait être visible à la place de "WWW", ce qui suggère probablement un problème de configuration du serveur web ou du contenu de la page que l'outil "links" tente d'afficher.
 
 ## Récupération des symptômes 
+
+### Capture Wireshark
+
+Je fais une capture Wireshark entre le switch et le serveur web et je fais ma requête http sur le poste direction vers le domaine blog.woodytoys.lab
+
+
