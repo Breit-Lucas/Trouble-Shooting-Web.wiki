@@ -32,7 +32,7 @@ Je vais faire un `netstat -nltp` sur le serveur web.
 
 ![Capture d'écran 2024-12-15 154738](https://github.com/user-attachments/assets/bd6969f5-0327-4f1c-8ace-035ca921589d)
 
-Attention !!! D'après la capture d'écran, on peut voir que le serveur Apache est en écoute sur deux ports : 80 (port standard HTTP) et 8000. Le port 80 est le port par défaut pour les connexions HTTP. Si je veux accéder à `http://blog.woodytoys.lab/`, c'est normalement ce port qui est utilisé. Vu que `links` ne renvoie pas le contenu attendu, il est possible que le contenu attendu pour `blog.woodytoys.lab` soit servi sur le port 8000 au lieu du port 80.
+D'après la capture d'écran, on constate que le serveur Apache écoute sur deux ports : le port 80, qui est le port standard pour HTTP, et le port 8000. En principe, lorsqu'on accède à http://blog.woodytoys.lab/, c'est le port 80 qui devrait être utilisé. Cependant, puisque la commande links ne retourne pas le contenu attendu, il est probable que le contenu de blog.woodytoys.lab soit servi sur le port 8000 au lieu du port 80.
 
 Si "www" est affiché sur le port 80 et "blog" est configuré sur le port 8000, le comportement observé pourrait être dû à :
 
@@ -43,16 +43,17 @@ J'utilise cette commande pour vérifier la configuration du serveur ce qui me do
 
 ![Capture d'écran 2024-12-15 154912](https://github.com/user-attachments/assets/9c9258cb-3ad2-4321-8449-a2e98a288e5b)
 
-On peut voir que `www.woodytoys.lab` écoute bien sur le port 80, mais que ce n'est pas le cas de `blog.woodytoys.lab`, qui lui, écoute sur le port 8000. Ce n'est pas normal !
+On constate que www.woodytoys.lab écoute correctement sur le port 80, tandis que blog.woodytoys.lab est configuré pour écouter sur le port 8000, ce qui n'est pas conforme !
 
-Il faut donc vérifier si le site `blog` est configuré sur le port 8000.
+Il est donc nécessaire de vérifier si le site blog est effectivement configuré sur le port 8000.
 
-Cela nous apportera deux informations si ce test réussit :
+Ce test nous permettra d'obtenir deux informations importantes :
 
-1. Cela nous confirmera qu'il existe un VirtualHost pour le site `blog`.
-2. Cela nous confirmera qu'il est simplement configuré sur le mauvais port (8000 à la place du port 80).
+Confirmer qu'un VirtualHost existe pour le site blog.
 
-Je teste donc la connexion sur le port 8000 :
+- Vérifier qu'il est simplement mal configuré, utilisant le port 8000 au lieu du port 80.
+
+- Je teste donc la connexion sur le port 8000 :
 
 ![Capture d'écran 2024-12-15 155038](https://github.com/user-attachments/assets/995e2b77-c26d-4eee-bcaf-e27d941ba7dc)
 ![Capture d'écran 2024-12-15 155050](https://github.com/user-attachments/assets/3becbf82-f3f9-41ee-9a3e-4b81902a6e34)
