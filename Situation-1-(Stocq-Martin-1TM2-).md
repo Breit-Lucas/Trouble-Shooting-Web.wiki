@@ -15,6 +15,6 @@ nous pouvons voir que vers www.woodytoys.lab cela fonctionne tres bien
 ![Capture d'écran 2024-12-15 153812](https://github.com/user-attachments/assets/ee02d585-7c6f-4ddd-9e03-a98c4738f987)
 ![Capture d'écran 2024-12-15 153820](https://github.com/user-attachments/assets/7507d2e6-f944-48f6-aae4-9d40035dee78)
 
-mais vers blog.woodytoys.lab le links nous redirige vers l"indexhtml www
+La page blog.woodytoys.lab est accessible via la commande "links" sans problème, mais elle ne s'affiche pas correctement. En effet, le mot "blog" devrait être visible à la place de "WWW", ce qui suggère probablement un problème de configuration du serveur web ou du contenu de la page que l'outil "links" tente d'afficher.
 
 
