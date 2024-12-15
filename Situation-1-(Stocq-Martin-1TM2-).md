@@ -38,7 +38,7 @@ Si "www" est affiché sur le port 80 et "blog" est configuré sur le port 8000, 
 
 - Une mauvaise configuration des Virtual Hosts ou une absence de redirection ou un oubli de standardisation.
 
-Commande `apache2ctl -S` :
+## Commande `apache2ctl -S` :
 J'utilise cette commande pour vérifier la configuration du serveur ce qui me donnera plus d'informations.
 
 ![Capture d'écran 2024-12-15 154912](https://github.com/user-attachments/assets/9c9258cb-3ad2-4321-8449-a2e98a288e5b)
@@ -54,7 +54,7 @@ Cela nous apportera deux informations si ce test réussit :
 
 Je teste donc la connexion sur le port 8000 :
 
-![Capture d'écran 2024-12-15 155038](https://github.com/user-attachments/assets/2f0db615-7c7c-4acb-93ee-2cccdfa5234b)
+![Capture d'écran 2024-12-15 155038](https://github.com/user-attachments/assets/995e2b77-c26d-4eee-bcaf-e27d941ba7dc)
 ![Capture d'écran 2024-12-15 155050](https://github.com/user-attachments/assets/3becbf82-f3f9-41ee-9a3e-4b81902a6e34)
 
 Cela fonctionne bien, ce qui confirme les hypothèses.
